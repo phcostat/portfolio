@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+/*import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -31,4 +31,50 @@ export default function RootLayout({
       </body>
     </html>
   );
+}*/
+
+import type { Metadata } from 'next'
+import { Space_Grotesk } from 'next/font/google'
+import Link from 'next/link'
+import ThemeToggle from './components/ThemeToggle'
+import './globals.css'
+
+const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display' })
+
+export const metadata: Metadata = {
+  title: 'Portfólio • Engenharia de Software',
+  description: 'Portfólio interativo com foco em experiências digitais, escalabilidade e impacto.',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-br" data-theme="light">
+      <body className={`${display.variable} min-h-screen bg-[var(--page-bg)] text-[var(--text-primary)] antialiased`}>
+        <div className="relative isolate overflow-hidden">
+          <div className="orb pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[var(--glow)] blur-3xl"></div>
+          <div className="orb pointer-events-none absolute -bottom-32 left-10 h-64 w-64 rounded-full bg-[var(--glow)] blur-3xl opacity-70"></div>
+          <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 pb-12 pt-8 sm:px-8 lg:px-12">
+            <header className="glass-panel floating-card sticky top-6 z-50 flex flex-wrap items-center justify-between gap-4 rounded-3xl border px-6 py-4 shadow-sm">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--text-secondary)]">Portfólio 2026</p>
+                <p className="text-lg font-semibold">Construindo produtos digitais com propósito</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 text-sm font-medium">
+                <Link href="/" className="rounded-full px-3 py-1 text-[var(--text-secondary)] transition hover:text-[var(--accent-2)]">Início</Link>
+                <Link href="/sobre" className="rounded-full px-3 py-1 text-[var(--text-secondary)] transition hover:text-[var(--accent-2)]">Sobre</Link>
+                <Link href="/projetos" className="rounded-full px-3 py-1 text-[var(--text-secondary)] transition hover:text-[var(--accent-2)]">Projetos</Link>
+                <Link href="/#contato" className="rounded-full px-3 py-1 text-[var(--text-secondary)] transition hover:text-[var(--accent-2)]">Contato</Link>
+                <ThemeToggle />
+              </div>
+            </header>
+            <main className="mt-10 flex-1">{children}</main>
+            <footer className="mt-12 flex flex-col gap-1 text-sm text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between">
+              <p>© {new Date().getFullYear()} Portfólio criado com Next.js e carinho.</p>
+              <p>Aberto a desafios freelance e full-time.</p>
+            </footer>
+          </div>
+        </div>
+      </body>
+    </html>
+  )
 }
